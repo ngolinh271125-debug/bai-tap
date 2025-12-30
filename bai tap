@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduPath - Giáo dục Chất lượng SDG 4</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #4CAF50 0%, #2196F3 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            background: #f5f5f5;
+            border-bottom: 2px solid #ddd;
+            overflow-x: auto;
+        }
+        
+        .nav-tab {
+            padding: 20px 30px;
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-size: 1.1em;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+        
+        .nav-tab:hover {
+            background: #e0e0e0;
+        }
+        
+        .nav-tab.active {
+            background: white;
+            border-bottom: 3px solid #4CAF50;
+            font-weight: bold;
+            color: #4CAF50;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .sdg-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .sdg-card h2 {
+            font-size: 2em;
+            margin-bottom: 15px;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .feature-card {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid #4CAF50;
+            transition: transform 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .feature-card h3 {
+            color: #2196F3;
+            margin-bottom: 10px;
+        }
+        
+        .assessment-form {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+        
+        .question {
+            margin-bottom: 25px;
+        }
+        
+        .question label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .question select, .question input[type="range"] {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+        }
+        
+        .range-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #4CAF50 0%, #2196F3 100%);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+        
+        .result {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 30px;
+            border: 3px solid #4CAF50;
+            display: none;
+        }
+        
+        .result.show {
+            display: block;
+            animation: slideIn 0.5s;
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        
+        .score {
+            font-size: 3em;
+            font-weight: bold;
+            color: #4CAF50;
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .recommendations {
+            margin-top: 20px;
+        }
+        
+        .recommendation-item {
+            background: #e8f5e9;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 4px solid #4CAF50;
+        }
+        
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .resource-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .resource-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .resource-header {
+            background: linear-gradient(135deg, #2196F3 0%, #4CAF50 100%);
+            color: white;
+            padding: 20px;
+        }
+        
+        .resource-body {
+            padding: 20px;
+        }
+        
+        .resource-tag {
+            display: inline-block;
+            background: #e3f2fd;
+            color: #2196F3;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin-right: 10px;
+            margin-top: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .nav-tab {
+                padding: 15px 20px;
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎓 EduPath</h1>
+            <p>Nền tảng Giáo dục Chất lượng - SDG 4</p>
+            <p style="font-size: 0.9em; margin-top: 10px;">Phát triển bền vững trong Giáo dục & Đô thị</p>
+        </header>
+        
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="showTab('intro')">🏠 Giới thiệu</button>
+            <button class="nav-tab" onclick="showTab('assessment')">📊 Đánh giá</button>
+            <button class="nav-tab" onclick="showTab('resources')">📚 Tài nguyên</button>
+            <button class="nav-tab" onclick="showTab('about')">ℹ️ Về SDG 4</button>
+        </div>
+        
+        <div class="content">
+            <!-- Tab Giới thiệu -->
+            <div id="intro" class="tab-content active">
+                <div class="sdg-card">
+                    <h2>🌍 Chào mừng đến với EduPath!</h2>
+                    <p style="font-size: 1.2em; line-height: 1.6;">
+                        EduPath là nền tảng giáo dục hỗ trợ Mục tiêu Phát triển Bền vững số 4 của Liên Hợp Quốc - 
+                        "Đảm bảo giáo dục chất lượng, công bằng và toàn diện cho tất cả mọi người".
+                    </p>
+                </div>
+                
+                <h2 style="margin-top: 30px; color: #333;">✨ Tính năng chính</h2>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h3>📋 Tự đánh giá</h3>
+                        <p>Đánh giá năng lực học tập và xác định điểm mạnh, điểm yếu của bản thân một cách khách quan.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h3>🎯 Lộ trình cá nhân</h3>
+                        <p>Nhận được gợi ý học tập được cá nhân hóa dựa trên kết quả đánh giá và mục tiêu của bạn.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h3>📚 Tài nguyên phong phú</h3>
+                        <p>Truy cập kho tài liệu giáo dục chất lượng về phát triển bền vững và giáo dục đô thị.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h3>🤖 Hỗ trợ AI</h3>
+                        <p>Công nghệ AI giúp phân tích và đưa ra khuyến nghị học tập phù hợp với từng cá nhân.</p>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 40px;">
+                    <button class="btn" onclick="showTab('assessment')">Bắt đầu đánh giá ngay →</button>
+                </div>
+            </div>
+            
+            <!-- Tab Đánh giá -->
+            <div id="assessment" class="tab-content">
+                <h2>📊 Đánh giá Chất lượng Học tập</h2>
+                <p style="color: #666; margin-bottom: 20px;">Trả lời các câu hỏi dưới đây để nhận được phân tích và khuyến nghị cá nhân hóa</p>
+                
+                <div class="assessment-form">
+                    <div class="question">
+                        <label>1. Bạn học ở cấp độ nào?</label>
+                        <select id="level">
+                            <option value="">-- Chọn cấp độ --</option>
+                            <option value="primary">Tiểu học</option>
+                            <option value="secondary">Trung học cơ sở</option>
+                            <option value="high">Trung học phổ thông</option>
+                            <option value="university">Đại học</option>
+                            <option value="other">Khác</option>
+                        </select>
+                    </div>
+                    
+                    <div class="question">
+                        <label>2. Bạn tự đánh giá khả năng tiếp thu kiến thức của mình như thế nào? (1-10)</label>
+                        <input type="range" id="learning" min="1" max="10" value="5" oninput="updateValue('learning', this.value)">
+                        <div class="range-labels">
+                            <span>Kém (1)</span>
+                            <span id="learning-value">5</span>
+                            <span>Xuất sắc (10)</span>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <label>3. Mức độ hứng thú của bạn với việc học tập? (1-10)</label>
+                        <input type="range" id="motivation" min="1" max="10" value="5" oninput="updateValue('motivation', this.value)">
+                        <div class="range-labels">
+                            <span>Rất thấp (1)</span>
+                            <span id="motivation-value">5</span>
+                            <span>Rất cao (10)</span>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <label>4. Bạn có bao nhiêu giờ học mỗi ngày (ngoài giờ trên lớp)?</label>
+                        <select id="hours">
+                            <option value="">-- Chọn thời gian --</option>
+                            <option value="0-1">Dưới 1 giờ</option>
+                            <option value="1-2">1-2 giờ</option>
+                            <option value="2-4">2-4 giờ</option>
+                            <option value="4+">Trên 4 giờ</option>
+                        </select>
+                    </div>
+                    
+                    <div class="question">
+                        <label>5. Khả năng tiếp cận công nghệ và tài nguyên học tập của bạn? (1-10)</label>
+                        <input type="range" id="access" min="1" max="10" value="5" oninput="updateValue('access', this.value)">
+                        <div class="range-labels">
+                            <span>Rất hạn chế (1)</span>
+                            <span id="access-value">5</span>
+                            <span>Rất tốt (10)</span>
+                        </div>
+                    </div>
+                    
+                    <div style="text-align: center; margin-top: 30px;">
+                        <button class="btn" onclick="calculateResults()">Xem kết quả & Khuyến nghị</button>
+                    </div>
+                </div>
+                
+                <div id="results" class="result">
+                    <h2 style="text-align: center; color: #4CAF50;">🎯 Kết quả Đánh giá</h2>
+                    <div class="score" id="score"></div>
+                    <p style="text-align: center; font-size: 1.2em; color: #666;" id="score-label"></p>
+                    
+                    <div class="recommendations">
+                        <h3 style="color: #2196F3; margin-bottom: 15px;">💡 Khuyến nghị cá nhân hóa:</h3>
+                        <div id="recommendations-list"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tab Tài nguyên -->
+            <div id="resources" class="tab-content">
+                <h2>📚 Tài nguyên Giáo dục</h2>
+                <p style="color: #666; margin-bottom: 20px;">Khám phá các tài liệu và khóa học về giáo dục chất lượng và phát triển bền vững</p>
+                
+                <div class="resources-grid">
+                    <div class="resource-card">
+                        <div class="resource-header">
+                            <h3>🌱 Giáo dục Bền vững</h3>
+                        </div>
+                        <div class="resource-body">
+                            <p>Tìm hiểu về các phương pháp giáo dục hướng tới phát triển bền vững trong bối cảnh đô thị hiện đại.</p>
+                            <div>
+                                <span class="resource-tag">SDG 4</span>
+                                <span class="resource-tag">Đô thị</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="resource-card">
+                        <div class="resource-header">
+                            <h3>💻 Công nghệ trong Giáo dục</h3>
+                        </div>
+                        <div class="resource-body">
+                            <p>Khám phá cách công nghệ số đang thay đổi phương thức học tập và giảng dạy trong thế kỷ 21.</p>
+                            <div>
+                                <span class="resource-tag">E-Learning</span>
+                                <span class="resource-tag">Công nghệ</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="resource-card">
+                        <div class="resource-header">
+                            <h3>🎓 Học tập Suốt đời</h3>
+                        </div>
+                        <div class="resource-body">
+                            <p>Phát triển kỹ năng và kiến thức liên tục để thích ứng với sự thay đổi của xã hội và thị trường lao động.</p>
+                            <div>
+                                <span class="resource-tag">Kỹ năng</span>
+                                <span class="resource-tag">Nghề nghiệp</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="resource-card">
+                        <div class="resource-header">
+                            <h3>🌍 Giáo dục Toàn cầu</h3>
+                        </div>
+                        <div class="resource-body">
+                            <p>Hiểu biết về các thách thức giáo dục toàn cầu và cách mỗi người có thể đóng góp cho SDG 4.</p>
+                            <div>
+                                <span class="resource-tag">Toàn cầu</span>
+                                <span class="resource-tag">SDGs</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="resource-card">
+                        <div class="resource-header">
+                            <h3>🏙️ Giáo dục Đô thị</h3>
+                        </div>
+                        <div class="resource-body">
+                            <p>Nghiên cứu về mô hình giáo dục thông minh trong các thành phố phát triển bền vững.</p>
+                            <div>
+                                <span class="resource-tag">Smart City</span>
+                                <span class="resource-tag">Đô thị hóa</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="resource-card">
+                        <div class="resource-header">
+                            <h3>🤝 Giáo dục Công bằng</h3>
+                        </div>
+                        <div class="resource-body">
+                            <p>Tìm hiểu cách đảm bảo mọi người đều có cơ hội tiếp cận giáo dục chất lượng, bất kể hoàn cảnh.</p>
+                            <div>
+                                <span class="resource-tag">Bình đẳng</span>
+                                <span class="resource-tag">Tiếp cận</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tab Về SDG 4 -->
+            <div id="about" class="tab-content">
+                <div class="sdg-card">
+                    <h2>🎯 SDG 4: Giáo dục Chất lượng</h2>
+                    <p style="font-size: 1.1em; line-height: 1.8;">
+                        Mục tiêu Phát triển Bền vững số 4 của Liên Hợp Quốc nhằm "Đảm bảo giáo dục chất lượng, 
+                        công bằng và toàn diện; thúc đẩy cơ hội học tập suốt đời cho tất cả mọi người".
+                    </p>
+                </div>
+                
+                <h3 style="margin-top: 30px; color: #2196F3;">🎯 Các mục tiêu cụ thể:</h3>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h3>📖 Giáo dục phổ cập</h3>
+                        <p>Đảm bảo tất cả trẻ em hoàn thành giáo dục tiểu học và trung học miễn phí, công bằng và chất lượng.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h3>👶 Phát triển sớm</h3>
+                        <p>Đảm bảo trẻ em được tiếp cận phát triển, chăm sóc và giáo dục mầm non chất lượng.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h3>💼 Đào tạo nghề</h3>
+                        <p>Tăng cơ hội tiếp cận giáo dục đại học, kỹ thuật, nghề nghiệp với chi phí hợp lý.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h3>⚖️ Bình đẳng</h3>
+                        <p>Loại bỏ bất bình đẳng giới và đảm bảo tiếp cận công bằng cho nhóm dễ bị tổn thương.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h3>📚 Kỹ năng cơ bản</h3>
+                        <p>Đảm bảo thanh niên và người lớn có kỹ năng đọc viết và tính toán.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h3>🌱 Phát triển bền vững</h3>
+                        <p>Giáo dục về phát triển bền vững và lối sống bền vững cho mọi người.</p>
+                    </div>
+                </div>
+                
+                <div style="background: #e3f2fd; padding: 30px; border-radius: 15px; margin-top: 30px;">
+                    <h3 style="color: #2196F3; margin-bottom: 15px;">🌆 Liên hệ với Phát triển Đô thị</h3>
+                    <p style="line-height: 1.8;">
+                        Trong bối cảnh đô thị hóa nhanh chóng, giáo dục chất lượng đóng vai trò then chốt trong việc:
+                    </p>
+                    <ul style="margin-top: 15px; margin-left: 20px; line-height: 2;">
+                        <li>Xây dựng nguồn nhân lực cho thành phố thông minh</li>
+                        <li>Thúc đẩy đổi mới sáng tạo và phát triển kinh tế đô thị</li>
+                        <li>Giảm bất bình đẳng xã hội trong môi trường thành thị</li>
+                        <li>Nâng cao nhận thức về phát triển bền vững</li>
+                        <li>Chuẩn bị thế hệ trẻ cho tương lai số hóa</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function showTab(tabName) {
+            // Ẩn tất cả tab
+            const tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            // Bỏ active khỏi tất cả nút
+            const buttons = document.querySelectorAll('.nav-tab');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            // Hiển thị tab được chọn
+            document.getElementById(tabName).classList.add('active');
+            
+            // Thêm active cho nút được click
+            event.target.classList.add('active');
+        }
+        
+        function updateValue(id, value) {
+            document.getElementById(id + '-value').textContent = value;
+        }
+        
+        function calculateResults() {
+            // Lấy giá trị từ form
+            const level = document.getElementById('level').value;
+            const learning = parseInt(document.getElementById('learning').value);
+            const motivation = parseInt(document.getElementById('motivation').value);
+            const hours = document.getElementById('hours').value;
+            const access = parseInt(document.getElementById('access').value);
+            
+            // Kiểm tra đã điền đầy đủ
+            if (!level || !hours) {
+                alert('Vui lòng trả lời tất cả các câu hỏi!');
+                return;
+            }
+            
+            // Tính điểm
+            const score = Math.round((learning + motivation + access) / 3 * 10);
+            
+            // Hiển thị kết quả
+            document.getElementById('score').textContent = score + '/100';
+            
+            let scoreLabel = '';
+            let recommendations = [];
+            
+            if (score >= 80) {
+                scoreLabel = 'Xuất sắc! 🌟';
+                recommendations = [
+                    '✨ Tiếp tục duy trì thói quen học tập tốt của bạn',
+                    '🎯 Thử thách bản thân với các khóa học nâng cao',
+                    '🤝 Chia sẻ kinh nghiệm và hướng dẫn người khác',
+                    '🌍 Tham gia các dự án giáo dục cộng đồng'
+                ];
+            } else if (score >= 60) {
+                scoreLabel = 'Tốt! Còn nhiều tiềm năng phát triển 💪';
+                recommendations = [
+                    '📚 Xây dựng kế hoạch học tập rõ ràng hơn',
+                    '⏰ Tăng thời gian tự học mỗi ngày',
+                    '🎯 Tập trung vào các môn học yếu',
+                    '💻 Tận dụng tài nguyên học trực tuyến'
+                ];
+            } else {
+                scoreLabel = 'Cần cải thiện 🌱';
+                recommendations = [
+                    '🎯 Đặt mục tiêu học tập nhỏ và cụ thể',
+                    '👥 Tìm bạn học hoặc người hướng dẫn',
+                    '📱 Sử dụng ứng dụng học tập để tăng hứng thú',
+                    '⏰ Bắt đầu với 30 phút tự học mỗi ngày',
+                    '🏫 Tìm kiếm sự hỗ trợ từ giáo viên/gia đình'
+                ];
+            }
+            
+            // Thêm khuyến nghị dựa trên giờ học
+            if (hours === '0-1') {
+                recommendations.push('⏱️ Tăng thời gian tự học lên ít nhất 2 giờ/ngày');
+            }
+            
+            // Thêm khuyến nghị dựa trên tiếp cận công nghệ
+            if (access < 5) {
+                recommendations.push('📚 Tìm thư viện hoặc trung tâm học tập gần nhà');
+                recommendations.push('🤝 Tham gia các chương trình hỗ trợ giáo dục miễn phí');
+            }
+            
+            document.getElementById('score-label').textContent = scoreLabel
